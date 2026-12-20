@@ -1,0 +1,1 @@
+{"cap":{"ADMIN_KEY":{"description":"Cap dashboard password (admin key). Generated once — read it from the cap service Variables tab to log in; keep it safe, it also encrypts stored site-key secrets.","value":"${{secret(48)}}"},"VALKEY_HOST":{"description":"Valkey companion host. Auto-wired over the private network.","value":"${{valkey.RAILWAY_PRIVATE_DOMAIN}}"}},"valkey":{}}
