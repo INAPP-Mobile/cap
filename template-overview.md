@@ -1,6 +1,6 @@
 # Deploy and Host
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/cap?utm_campaign=cap)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/cap-3?utm_campaign=cap)
 
 ![Cap dashboard (upstream screenshot)](https://raw.githubusercontent.com/INAPP-Mobile/cap/main/assets/capd-overview.webp)
 
@@ -16,7 +16,7 @@ What gets deployed:
 - **valkey** — site keys, challenges, settings, and rules with AOF persistence on its own volume; private networking only, no public domain
 - **Zero-field deploy form** — `ADMIN_KEY` is a generated 48-character secret; read it from the cap service Variables tab to log in
 
-After deploying, log in with `ADMIN_KEY`, create a site key, and set **Instance settings → Visitor location → Your proxy or CDN** to the **Nginx** preset so per-visitor rate limiting sees real client IPs behind Railway's edge. Your widget endpoint is `https://<your-domain>/<siteKey>/` and your backend verifies tokens at `/<siteKey>/siteverify`, the same shape reCAPTCHA uses.
+After deploying, log in with `ADMIN_KEY`, create a site key, and set **Instance settings → Visitor location → Your proxy or CDN** to the **Nginx** preset so per-visitor rate limiting sees real client IPs behind Railway's edge. Your widget endpoint is `https://your-domain/siteKey/` and your backend verifies tokens at `/siteKey/siteverify`, the same shape reCAPTCHA uses.
 
 ## Why Deploy
 

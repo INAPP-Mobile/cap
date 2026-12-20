@@ -1,6 +1,6 @@
 # Cap
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/cap?utm_campaign=cap)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/cap-3?utm_campaign=cap)
 
 Cap is a self-hosted, privacy-friendly CAPTCHA (8.7k+ GitHub stars, Apache-2.0) — proof-of-work and instrumentation challenges instead of visual puzzles, image picking, or third-party tracking. This template deploys the capd server and dashboard with a Valkey companion and embedded DuckDB analytics: no ClickHouse, no manual setup, and a generated admin key, so the deploy form asks for nothing.
 
@@ -15,7 +15,7 @@ One click deploys two services:
 - **cap** — the capd server + dashboard, official upstream image `tiago2/cap` v4.1.4 pinned by digest, volume at `/data` (DuckDB analytics + IP databases). Public domain attached; healthcheck `GET /health` (200 only when Valkey answers).
 - **valkey** — Valkey 9 (Alpine, pinned by digest) holding site keys, challenges, settings, and rules, with AOF persistence on its own `/data` volume. Private networking only — never attach a public domain or TCP proxy to it.
 
-After deploying, open the cap service's **Variables** tab and copy `ADMIN_KEY` — that is your dashboard password. Log in at your Railway domain and create your first site key. Each site key gives you a widget endpoint (`https://<your-domain>/<siteKey>/`) and a secret for server-side verification at `/<siteKey>/siteverify`, the same shape reCAPTCHA uses.
+After deploying, open the cap service's **Variables** tab and copy `ADMIN_KEY` — that is your dashboard password. Log in at your Railway domain and create your first site key. Each site key gives you a widget endpoint (`https://your-domain/siteKey/`) and a secret for server-side verification at `/siteKey/siteverify`, the same shape reCAPTCHA uses.
 
 Two settings worth doing in the dashboard under **Instance settings**:
 
